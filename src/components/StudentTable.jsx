@@ -19,12 +19,11 @@ function StudentTable({ students = [] }) {
       <table className="student-table">
         <thead>
           <tr>
-            <th>Student</th>
+            <th>Student Name</th>
             <th>Email</th>
-            <th>Phone</th>
             <th>Course</th>
             <th>Status</th>
-            <th>Action</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -37,12 +36,11 @@ function StudentTable({ students = [] }) {
                   </span>
                   <div>
                     <div className="student-name">{student.name}</div>
-                    <div className="student-code">{student.studentCode}</div>
+                    <div className="student-code">{student.id}</div>
                   </div>
                 </div>
               </td>
               <td className="cell-muted">{student.email}</td>
-              <td className="cell-muted">{student.phone}</td>
               <td>{student.course}</td>
               <td>
                 <StatusBadge status={student.status} />

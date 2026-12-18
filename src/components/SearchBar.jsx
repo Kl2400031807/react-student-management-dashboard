@@ -3,7 +3,7 @@ import { Search } from 'lucide-react';
 function SearchBar({
   value = '',
   onChange,
-  placeholder = 'Search students by name, email, or course...',
+  placeholder = 'Search by student name...',
 }) {
   return (
     <div className="search-bar">
