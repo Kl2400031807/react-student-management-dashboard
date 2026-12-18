@@ -2,28 +2,38 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, UserX } from 'lucide-react';
 import StatusBadge from '../components/StatusBadge';
 import EmptyState from '../components/EmptyState';
-import { INITIAL_STUDENTS } from '../data/studentsData';
 import { formatDate, getInitials } from '../utils/studentHelpers';
 
-function StudentDetails() {
+function StudentDetails({ students = [] }) {
   const { id } = useParams();
-  const student = INITIAL_STUDENTS.find((item) => item.id === id);
+  const student = students.find((item) => item.id === id);
 
   if (!student) {
     return (
-      <section className="card">
-        <EmptyState
-          icon={UserX}
-          title="Student record not found"
-          description={`We could not locate a student profile with ID "${id}".`}
-          action={
-            <Link to="/students" className="btn btn-primary">
-              <ArrowLeft size={16} aria-hidden="true" />
-              <span>Back to Students</span>
-            </Link>
-          }
-        />
-      </section>
+      <div>
+        <div className="page-header">
+          <div>
+            <h1 className="page-title">Student Details</h1>
+            <p className="page-subtitle">
+              Student profile lookup for ID &ldquo;{id}&rdquo;.
+            </p>
+          </div>
+        </div>
+
+        <section className="card">
+          <EmptyState
+            icon={UserX}
+            title="Student record not found"
+            description={`No student exists with ID "${id}". Please verify the link or return to the students directory.`}
+            action={
+              <Link to="/students" className="btn btn-primary">
+                <ArrowLeft size={16} aria-hidden="true" />
+                <span>Back to Students</span>
+              </Link>
+            }
+          />
+        </section>
+      </div>
     );
   }
 
@@ -51,7 +61,7 @@ function StudentDetails() {
           <div>
             <h2 className="details-name">{student.name}</h2>
             <div className="details-meta">
-              <span>{student.studentCode}</span>
+              <span>{student.id}</span>
               <span aria-hidden="true">•</span>
               <span>{student.course}</span>
             </div>
@@ -70,7 +80,7 @@ function StudentDetails() {
           <dl className="details-grid">
             <div className="detail-item">
               <dt className="detail-label">Student ID</dt>
-              <dd className="detail-value">{student.studentCode}</dd>
+              <dd className="detail-value">{student.id}</dd>
             </div>
 
             <div className="detail-item">
@@ -94,28 +104,15 @@ function StudentDetails() {
             </div>
 
             <div className="detail-item">
-              <dt className="detail-label">Current Semester</dt>
-              <dd className="detail-value">{student.semester}</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Enrollment Date</dt>
-              <dd className="detail-value">{formatDate(student.enrolledDate)}</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Faculty Advisor</dt>
-              <dd className="detail-value">{student.advisor}</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Location</dt>
-              <dd className="detail-value">{student.city}</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Enrollment Status</dt>
+              <dt className="detail-label">Status</dt>
               <dd className="detail-value">{student.status}</dd>
+            </div>
+
+            <div className="detail-item">
+              <dt className="detail-label">Registration Date</dt>
+              <dd className="detail-value">
+                {formatDate(student.registrationDate)}
+              </dd>
             </div>
           </dl>
         </div>
