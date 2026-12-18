@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
@@ -8,11 +8,15 @@ import AddStudent from './pages/AddStudent';
 import StudentDetails from './pages/StudentDetails';
 import About from './pages/About';
 import NotFound from './pages/NotFound';
-import { INITIAL_STUDENTS } from './data/studentsData';
 import { generateStudentId } from './utils/studentHelpers';
+import { loadStudents, saveStudents } from './utils/storage';
 
 function App() {
-  const [students, setStudents] = useState(INITIAL_STUDENTS);
+  const [students, setStudents] = useState(() => loadStudents());
+
+  useEffect(() => {
+    saveStudents(students);
+  }, [students]);
 
   const handleAddStudent = (formData) => {
     const newStudent = {
