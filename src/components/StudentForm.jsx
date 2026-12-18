@@ -1,34 +1,42 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { COURSES } from '../data/studentsData';
+import { validateStudentForm } from '../utils/validation';
 
-function StudentForm({ onSubmitPreview }) {
-  const [formValues, setFormValues] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    course: COURSES[0],
-  });
-  const [submittedNotice, setSubmittedNotice] = useState('');
+const INITIAL_FORM_VALUES = {
+  name: '',
+  email: '',
+  phone: '',
+  course: '',
+};
+
+function StudentForm({ existingStudents = [], onSubmit }) {
+  const [formValues, setFormValues] = useState(INITIAL_FORM_VALUES);
+  const [errors, setErrors] = useState({});
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormValues((prev) => ({ ...prev, [name]: value }));
-    if (submittedNotice) setSubmittedNotice('');
+
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    if (onSubmitPreview) {
-      onSubmitPreview(formValues);
+
+    const validationErrors = validateStudentForm(formValues, existingStudents);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
     }
-    setSubmittedNotice(
-      'Form layout verified. Full student creation and state management will be implemented in the next task.'
-    );
+
+    onSubmit(formValues);
   };
 
   return (
-    <form className="student-form" onSubmit={handleSubmit}>
+    <form className="student-form" onSubmit={handleSubmit} noValidate>
       <div className="form-group">
         <label htmlFor="student-name" className="form-label">
           Student Name <span className="form-required">*</span>
@@ -37,12 +45,17 @@ function StudentForm({ onSubmitPreview }) {
           id="student-name"
           name="name"
           type="text"
-          className="form-control"
+          className={`form-control ${errors.name ? 'form-control--error' : ''}`}
           placeholder="e.g., Aarav Sharma"
           value={formValues.name}
           onChange={handleChange}
-          required
+          aria-invalid={Boolean(errors.name)}
         />
+        {errors.name && (
+          <p className="form-error" role="alert">
+            {errors.name}
+          </p>
+        )}
       </div>
 
       <div className="form-grid">
@@ -54,12 +67,19 @@ function StudentForm({ onSubmitPreview }) {
             id="student-email"
             name="email"
             type="email"
-            className="form-control"
+            className={`form-control ${
+              errors.email ? 'form-control--error' : ''
+            }`}
             placeholder="e.g., aarav@academicflow.edu"
             value={formValues.email}
             onChange={handleChange}
-            required
+            aria-invalid={Boolean(errors.email)}
           />
+          {errors.email && (
+            <p className="form-error" role="alert">
+              {errors.email}
+            </p>
+          )}
         </div>
 
         <div className="form-group">
@@ -70,12 +90,21 @@ function StudentForm({ onSubmitPreview }) {
             id="student-phone"
             name="phone"
             type="tel"
-            className="form-control"
-            placeholder="e.g., +91 98480 12345"
+            inputMode="numeric"
+            maxLength={10}
+            className={`form-control ${
+              errors.phone ? 'form-control--error' : ''
+            }`}
+            placeholder="10-digit mobile number"
             value={formValues.phone}
             onChange={handleChange}
-            required
+            aria-invalid={Boolean(errors.phone)}
           />
+          {errors.phone && (
+            <p className="form-error" role="alert">
+              {errors.phone}
+            </p>
+          )}
         </div>
       </div>
 
@@ -86,27 +115,30 @@ function StudentForm({ onSubmitPreview }) {
         <select
           id="student-course"
           name="course"
-          className="form-control"
+          className={`form-control ${
+            errors.course ? 'form-control--error' : ''
+          }`}
           value={formValues.course}
           onChange={handleChange}
-          required
+          aria-invalid={Boolean(errors.course)}
         >
+          <option value="">-- Select a course --</option>
           {COURSES.map((course) => (
             <option key={course} value={course}>
               {course}
             </option>
           ))}
         </select>
-        <p className="form-helper">
-          Select the primary academic program for the student.
-        </p>
+        {errors.course ? (
+          <p className="form-error" role="alert">
+            {errors.course}
+          </p>
+        ) : (
+          <p className="form-helper">
+            Select the primary academic program for the student.
+          </p>
+        )}
       </div>
-
-      {submittedNotice && (
-        <div className="form-notice" role="status">
-          {submittedNotice}
-        </div>
-      )}
 
       <div className="form-actions">
         <button type="submit" className="btn btn-primary">

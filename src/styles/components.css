@@ -446,6 +446,21 @@
   border-color: var(--color-primary);
 }
 
+.form-control--error {
+  border-color: #dc2626;
+}
+
+.form-control--error:focus {
+  border-color: #dc2626;
+}
+
+.form-error {
+  font-size: 12px;
+  font-weight: 500;
+  color: #dc2626;
+  margin: 0;
+}
+
 .form-helper {
   font-size: 12px;
   color: var(--color-text-muted);

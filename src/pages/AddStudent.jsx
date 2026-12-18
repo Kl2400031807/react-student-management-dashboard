@@ -1,8 +1,19 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import StudentForm from '../components/StudentForm';
 
-function AddStudent() {
+function AddStudent({ students = [], onAddStudent }) {
+  const navigate = useNavigate();
+
+  const handleCreateStudent = (formData) => {
+    const createdStudent = onAddStudent(formData);
+    navigate('/students', {
+      state: {
+        successMessage: `Student "${createdStudent.name}" (${createdStudent.id}) was added successfully.`,
+      },
+    });
+  };
+
   return (
     <div>
       <div className="page-header">
@@ -24,7 +35,10 @@ function AddStudent() {
           <h2 className="card-title">Student Registration Form</h2>
         </div>
         <div className="card-body">
-          <StudentForm />
+          <StudentForm
+            existingStudents={students}
+            onSubmit={handleCreateStudent}
+          />
         </div>
       </section>
     </div>
