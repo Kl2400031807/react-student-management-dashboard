@@ -40,8 +40,15 @@ h3,
 h4,
 p,
 ul,
-ol {
+ol,
+dl,
+dt,
+dd {
   margin-top: 0;
+}
+
+dd {
+  margin-left: 0;
 }
 
 ul,
