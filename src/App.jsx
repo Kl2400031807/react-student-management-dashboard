@@ -1,5 +1,5 @@
-import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
-import { NAV_ITEMS } from './data/navigationData';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
 import Home from './pages/Home';
 import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
@@ -11,15 +11,7 @@ import NotFound from './pages/NotFound';
 function App() {
   return (
     <BrowserRouter>
-      <div style={{ padding: '1.5rem' }}>
-        <nav style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem' }}>
-          {NAV_ITEMS.map((item) => (
-            <NavLink key={item.path} to={item.path} end={item.end}>
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
+      <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/dashboard" element={<Dashboard />} />
@@ -29,7 +21,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </div>
+      </Layout>
     </BrowserRouter>
   );
 }
