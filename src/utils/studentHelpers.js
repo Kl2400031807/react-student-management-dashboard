@@ -23,6 +23,19 @@ export function formatDate(dateString) {
 }
 
 /**
+ * Generates the next unique student ID in the format AF-XXX.
+ */
+export function generateStudentId(students = []) {
+  const maxNumber = students.reduce((highest, student) => {
+    const match = String(student.id).match(/(\d+)$/);
+    const num = match ? Number.parseInt(match[1], 10) : 0;
+    return num > highest ? num : highest;
+  }, 100);
+
+  return `AF-${maxNumber + 1}`;
+}
+
+/**
  * Resolves the top bar title based on the active route path.
  */
 export function getPageTitle(pathname) {

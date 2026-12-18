@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
@@ -7,17 +8,47 @@ import AddStudent from './pages/AddStudent';
 import StudentDetails from './pages/StudentDetails';
 import About from './pages/About';
 import NotFound from './pages/NotFound';
+import { INITIAL_STUDENTS } from './data/studentsData';
+import { generateStudentId } from './utils/studentHelpers';
 
 function App() {
+  const [students, setStudents] = useState(INITIAL_STUDENTS);
+
+  const handleAddStudent = (formData) => {
+    const newStudent = {
+      id: generateStudentId(students),
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      course: formData.course,
+      status: 'Active',
+      registrationDate: new Date().toISOString().split('T')[0],
+    };
+
+    setStudents((prevStudents) => [...prevStudents, newStudent]);
+    return newStudent;
+  };
+
   return (
     <BrowserRouter>
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/students" element={<Students />} />
-          <Route path="/students/add" element={<AddStudent />} />
-          <Route path="/students/:id" element={<StudentDetails />} />
+          <Route
+            path="/dashboard"
+            element={<Dashboard students={students} />}
+          />
+          <Route path="/students" element={<Students students={students} />} />
+          <Route
+            path="/students/add"
+            element={
+              <AddStudent students={students} onAddStudent={handleAddStudent} />
+            }
+          />
+          <Route
+            path="/students/:id"
+            element={<StudentDetails students={students} />}
+          />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

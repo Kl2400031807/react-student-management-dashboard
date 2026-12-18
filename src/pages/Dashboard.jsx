@@ -8,15 +8,14 @@ import {
 } from 'lucide-react';
 import StatCard from '../components/StatCard';
 import StudentTable from '../components/StudentTable';
-import { INITIAL_STUDENTS, COURSES } from '../data/studentsData';
 
-function Dashboard() {
-  const totalStudents = INITIAL_STUDENTS.length;
-  const activeStudents = INITIAL_STUDENTS.filter(
+function Dashboard({ students = [] }) {
+  const totalStudents = students.length;
+  const activeStudents = students.filter(
     (student) => student.status === 'Active'
   ).length;
-  const totalCourses = COURSES.length;
-  const recentStudents = INITIAL_STUDENTS.slice(-4).reverse();
+  const totalCourses = new Set(students.map((student) => student.course)).size;
+  const recentStudents = students.slice(-5).reverse();
 
   return (
     <div>
