@@ -5,6 +5,7 @@ import SearchBar from '../components/SearchBar';
 import StudentTable from '../components/StudentTable';
 import EmptyState from '../components/EmptyState';
 import { COURSES } from '../data/studentsData';
+import PageHeader from '../components/PageHeader';
 
 function Students({ students = [] }) {
   const location = useLocation();
@@ -53,20 +54,16 @@ function Students({ students = [] }) {
 
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">Students</h1>
-          <p className="page-subtitle">
-            Search students by name, filter by course or status, and open
-            detailed profiles.
-          </p>
-        </div>
-
-        <Link to="/students/add" className="btn btn-primary">
-          <UserPlus size={16} aria-hidden="true" />
-          <span>Add Student</span>
-        </Link>
-      </div>
+      <PageHeader
+        title="Students"
+        subtitle="Search students by name, filter by course or status, and open detailed profiles."
+        action={
+          <Link to="/students/add" className="btn btn-primary">
+            <UserPlus size={16} aria-hidden="true" />
+            <span>Add Student</span>
+          </Link>
+        }
+      />
 
       {successMessage && (
         <div className="alert-success" role="status">

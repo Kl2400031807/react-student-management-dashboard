@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, UserX } from 'lucide-react';
 import StatusBadge from '../components/StatusBadge';
 import EmptyState from '../components/EmptyState';
+import PageHeader from '../components/PageHeader';
+import DetailItem from '../components/DetailItem';
 import { formatDate, getInitials } from '../utils/studentHelpers';
 
 function StudentDetails({ students = [] }) {
@@ -11,14 +13,10 @@ function StudentDetails({ students = [] }) {
   if (!student) {
     return (
       <div>
-        <div className="page-header">
-          <div>
-            <h1 className="page-title">Student Details</h1>
-            <p className="page-subtitle">
-              Student profile lookup for ID &ldquo;{id}&rdquo;.
-            </p>
-          </div>
-        </div>
+        <PageHeader
+          title="Student Details"
+          subtitle={`Student profile lookup for ID "${id}".`}
+        />
 
         <section className="card">
           <EmptyState
@@ -37,21 +35,28 @@ function StudentDetails({ students = [] }) {
     );
   }
 
+  const detailFields = [
+    { label: 'Student ID', value: student.id },
+    { label: 'Full Name', value: student.name },
+    { label: 'Email Address', value: student.email },
+    { label: 'Phone Number', value: student.phone },
+    { label: 'Course', value: student.course },
+    { label: 'Status', value: student.status },
+    { label: 'Registration Date', value: formatDate(student.registrationDate) },
+  ];
+
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">Student Details</h1>
-          <p className="page-subtitle">
-            Complete academic profile and contact information.
-          </p>
-        </div>
-
-        <Link to="/students" className="btn btn-secondary">
-          <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back to Students</span>
-        </Link>
-      </div>
+      <PageHeader
+        title="Student Details"
+        subtitle="Complete academic profile and contact information."
+        action={
+          <Link to="/students" className="btn btn-secondary">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Back to Students</span>
+          </Link>
+        }
+      />
 
       <section className="details-profile-card">
         <div className="details-profile-main">
@@ -78,42 +83,13 @@ function StudentDetails({ students = [] }) {
 
         <div className="card-body">
           <dl className="details-grid">
-            <div className="detail-item">
-              <dt className="detail-label">Student ID</dt>
-              <dd className="detail-value">{student.id}</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Full Name</dt>
-              <dd className="detail-value">{student.name}</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Email Address</dt>
-              <dd className="detail-value">{student.email}</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Phone Number</dt>
-              <dd className="detail-value">{student.phone}</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Course</dt>
-              <dd className="detail-value">{student.course}</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Status</dt>
-              <dd className="detail-value">{student.status}</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Registration Date</dt>
-              <dd className="detail-value">
-                {formatDate(student.registrationDate)}
-              </dd>
-            </div>
+            {detailFields.map((field) => (
+              <DetailItem
+                key={field.label}
+                label={field.label}
+                value={field.value}
+              />
+            ))}
           </dl>
         </div>
       </section>

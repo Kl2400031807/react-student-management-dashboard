@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import StatCard from '../components/StatCard';
 import StudentTable from '../components/StudentTable';
+import PageHeader from '../components/PageHeader';
 
 function Dashboard({ students = [] }) {
   const totalStudents = students.length;
@@ -19,19 +20,16 @@ function Dashboard({ students = [] }) {
 
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">Dashboard</h1>
-          <p className="page-subtitle">
-            Summary of student enrollment, active records, and available courses.
-          </p>
-        </div>
-
-        <Link to="/students/add" className="btn btn-primary">
-          <UserPlus size={16} aria-hidden="true" />
-          <span>Add Student</span>
-        </Link>
-      </div>
+      <PageHeader
+        title="Dashboard"
+        subtitle="Summary of student enrollment, active records, and available courses."
+        action={
+          <Link to="/students/add" className="btn btn-primary">
+            <UserPlus size={16} aria-hidden="true" />
+            <span>Add Student</span>
+          </Link>
+        }
+      />
 
       <section className="stats-grid" aria-label="Enrollment summary">
         <StatCard

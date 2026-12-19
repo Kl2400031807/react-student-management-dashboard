@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { COURSES } from '../data/studentsData';
 import { validateStudentForm } from '../utils/validation';
+import FormField from './FormField';
 
 const INITIAL_FORM_VALUES = {
   name: '',
@@ -35,89 +36,64 @@ function StudentForm({ existingStudents = [], onSubmit }) {
     onSubmit(formValues);
   };
 
+  const getInputClassName = (field) =>
+    `form-control ${errors[field] ? 'form-control--error' : ''}`;
+
   return (
     <form className="student-form" onSubmit={handleSubmit} noValidate>
-      <div className="form-group">
-        <label htmlFor="student-name" className="form-label">
-          Student Name <span className="form-required">*</span>
-        </label>
+      <FormField id="student-name" label="Student Name" error={errors.name}>
         <input
           id="student-name"
           name="name"
           type="text"
-          className={`form-control ${errors.name ? 'form-control--error' : ''}`}
+          className={getInputClassName('name')}
           placeholder="e.g., Aarav Sharma"
           value={formValues.name}
           onChange={handleChange}
           aria-invalid={Boolean(errors.name)}
         />
-        {errors.name && (
-          <p className="form-error" role="alert">
-            {errors.name}
-          </p>
-        )}
-      </div>
+      </FormField>
 
       <div className="form-grid">
-        <div className="form-group">
-          <label htmlFor="student-email" className="form-label">
-            Email Address <span className="form-required">*</span>
-          </label>
+        <FormField id="student-email" label="Email Address" error={errors.email}>
           <input
             id="student-email"
             name="email"
             type="email"
-            className={`form-control ${
-              errors.email ? 'form-control--error' : ''
-            }`}
+            className={getInputClassName('email')}
             placeholder="e.g., aarav@academicflow.edu"
             value={formValues.email}
             onChange={handleChange}
             aria-invalid={Boolean(errors.email)}
           />
-          {errors.email && (
-            <p className="form-error" role="alert">
-              {errors.email}
-            </p>
-          )}
-        </div>
+        </FormField>
 
-        <div className="form-group">
-          <label htmlFor="student-phone" className="form-label">
-            Phone Number <span className="form-required">*</span>
-          </label>
+        <FormField id="student-phone" label="Phone Number" error={errors.phone}>
           <input
             id="student-phone"
             name="phone"
             type="tel"
             inputMode="numeric"
             maxLength={10}
-            className={`form-control ${
-              errors.phone ? 'form-control--error' : ''
-            }`}
+            className={getInputClassName('phone')}
             placeholder="10-digit mobile number"
             value={formValues.phone}
             onChange={handleChange}
             aria-invalid={Boolean(errors.phone)}
           />
-          {errors.phone && (
-            <p className="form-error" role="alert">
-              {errors.phone}
-            </p>
-          )}
-        </div>
+        </FormField>
       </div>
 
-      <div className="form-group">
-        <label htmlFor="student-course" className="form-label">
-          Course <span className="form-required">*</span>
-        </label>
+      <FormField
+        id="student-course"
+        label="Course"
+        error={errors.course}
+        helper="Select the primary academic program for the student."
+      >
         <select
           id="student-course"
           name="course"
-          className={`form-control ${
-            errors.course ? 'form-control--error' : ''
-          }`}
+          className={getInputClassName('course')}
           value={formValues.course}
           onChange={handleChange}
           aria-invalid={Boolean(errors.course)}
@@ -129,16 +105,7 @@ function StudentForm({ existingStudents = [], onSubmit }) {
             </option>
           ))}
         </select>
-        {errors.course ? (
-          <p className="form-error" role="alert">
-            {errors.course}
-          </p>
-        ) : (
-          <p className="form-helper">
-            Select the primary academic program for the student.
-          </p>
-        )}
-      </div>
+      </FormField>
 
       <div className="form-actions">
         <button type="submit" className="btn btn-primary">

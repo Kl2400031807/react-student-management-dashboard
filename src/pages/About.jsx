@@ -1,4 +1,6 @@
 import { CheckCircle2 } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
+import DetailItem from '../components/DetailItem';
 
 const KEY_FEATURES = [
   'Centralized student directory with structured profile pages',
@@ -17,25 +19,26 @@ const TECHNOLOGIES = [
   'Inter Typography',
 ];
 
+const PROJECT_INFO = [
+  { label: 'Developer', value: 'Datla Akshaya' },
+  { label: 'Project Type', value: 'Individual React Mini Project' },
+  { label: 'Application', value: 'AcademicFlow Dashboard' },
+];
+
 function About() {
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">About AcademicFlow</h1>
-          <p className="page-subtitle">
-            Simplifying Student Management through clean interface design and
-            modular React architecture.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="About AcademicFlow"
+        subtitle="Simplifying Student Management through clean interface design and modular React architecture."
+      />
 
-      <section className="card" style={{ marginBottom: '20px' }}>
+      <section className="card about-overview">
         <div className="card-header">
           <h2 className="card-title">Application Overview &amp; Purpose</h2>
         </div>
         <div className="card-body">
-          <p style={{ color: 'var(--color-secondary)', marginBottom: 0 }}>
+          <p className="about-text">
             AcademicFlow is a lightweight, single-page Student Management
             Dashboard built to organize academic records without unnecessary
             complexity. It provides administrators and faculty with a clear
@@ -71,13 +74,7 @@ function About() {
             <h2 className="card-title">Technologies Used</h2>
           </div>
           <div className="card-body">
-            <p
-              style={{
-                fontSize: '14px',
-                color: 'var(--color-secondary)',
-                marginBottom: '16px',
-              }}
-            >
+            <p className="about-text about-text--spaced">
               Built using modern frontend tooling with a focus on clean,
               maintainable functional components and modular CSS3 stylesheets.
             </p>
@@ -97,21 +94,10 @@ function About() {
           <h2 className="card-title">Project Information</h2>
         </div>
         <div className="card-body">
-          <dl className="project-meta-grid" style={{ margin: 0 }}>
-            <div className="detail-item">
-              <dt className="detail-label">Developer</dt>
-              <dd className="detail-value">Datla Akshaya</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Project Type</dt>
-              <dd className="detail-value">Individual React Mini Project</dd>
-            </div>
-
-            <div className="detail-item">
-              <dt className="detail-label">Application</dt>
-              <dd className="detail-value">AcademicFlow Dashboard</dd>
-            </div>
+          <dl className="project-meta-grid">
+            {PROJECT_INFO.map((item) => (
+              <DetailItem key={item.label} label={item.label} value={item.value} />
+            ))}
           </dl>
         </div>
       </section>
